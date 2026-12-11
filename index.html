@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080f2b">
+<title>Un pedacito de cielo para Saway</title>
+<style>
+:root{--night:#080f2b;--deep:#111b3e;--lav:#c9c8f5;--gold:#f5dfaa;--white:#f7f5ff;--muted:#c4c7df}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#263565 0%,#101a3c 42%,#070d24 100%);color:var(--white);font-family:Georgia,"Times New Roman",serif;line-height:1.7;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.45;background-image:radial-gradient(2px 2px at 20% 30%,#fff 50%,transparent 55%),radial-gradient(1px 1px at 70% 20%,#fff 50%,transparent 55%),radial-gradient(2px 2px at 85% 65%,#fff 50%,transparent 55%),radial-gradient(1px 1px at 35% 78%,#fff 50%,transparent 55%),radial-gradient(1px 1px at 55% 48%,#fff 50%,transparent 55%);background-size:310px 270px;z-index:-1}
+a{color:var(--gold)}
+button{font:inherit}
+.opening{position:fixed;z-index:20;inset:0;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(ellipse at 50% 35%,#273969 0%,#101a3c 48%,#060b20 100%);transition:opacity .9s,visibility .9s}
+.opening.hidden{opacity:0;visibility:hidden}
+.opening-inner{max-width:650px}
+.moon{font-size:clamp(3.5rem,12vw,6rem);filter:drop-shadow(0 0 22px #fff1bb);margin-bottom:12px}
+.kicker{letter-spacing:.22em;text-transform:uppercase;color:var(--lav);font: .72rem Arial,sans-serif}
+h1,h2,h3{font-weight:normal;line-height:1.2}
+h1{font-size:clamp(2.2rem,7vw,4.7rem);color:#fff3ce;margin:12px 0}
+.subtitle{color:var(--muted);font-style:italic;margin:0 auto 28px;max-width:440px}
+.primary,.soft-button{border:1px solid #e9d9ad;background:linear-gradient(135deg,#f1dfb5,#c9b9e8);color:#18203e;border-radius:999px;padding:13px 27px;cursor:pointer;box-shadow:0 0 28px #d7c6ef33;transition:transform .2s}
+.primary:hover,.soft-button:hover{transform:translateY(-2px)}
+main{max-width:980px;margin:auto;padding:35px 20px 100px}
+section{padding:72px 0;scroll-margin-top:25px}
+.hero{text-align:center;min-height:70vh;display:grid;place-content:center;padding-top:55px}
+.hero h1{margin-bottom:10px}
+.hero p{max-width:620px;margin:10px auto;color:var(--muted)}
+.section-label{text-align:center;color:var(--gold);letter-spacing:.18em;text-transform:uppercase;font: .72rem Arial,sans-serif;margin-bottom:12px}
+h2{text-align:center;font-size:clamp(1.8rem,5vw,2.7rem);color:#fff0c9;margin:0 0 25px}
+.intro{max-width:680px;text-align:center;margin:0 auto 28px;color:var(--muted)}
+.card{background:linear-gradient(145deg,#1b2850dd,#101a3add);border:1px solid #aeb7e633;border-radius:22px;padding:clamp(22px,5vw,38px);box-shadow:0 18px 55px #0003;backdrop-filter:blur(8px)}
+.letter{max-width:760px;margin:0 auto}
+.letter p{margin:0 0 16px}
+.signature{color:var(--gold);font-style:italic;text-align:right;margin-top:26px!important}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.photo{margin:0;overflow:hidden;border-radius:18px;background:#131d3e;border:1px solid #c9c8f533;cursor:pointer;position:relative}
+.photo img{display:block;width:100%;height:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .5s}
+.photo:hover img{transform:scale(1.035)}
+.photo figcaption{padding:10px 13px;color:var(--muted);font-size:.9rem;text-align:center}
+.memory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.memory{background:#182448;border:1px solid #c9c8f544;color:var(--white);border-radius:16px;padding:19px;text-align:left;cursor:pointer;min-height:100px;transition:background .2s,transform .2s}
+.memory:hover{background:#25345f;transform:translateY(-2px)}
+.memory strong{display:block;color:var(--gold);font-size:1.08rem;margin-bottom:5px}
+.memory span{color:var(--muted);font-size:.9rem}
+.reveal{display:none;margin-top:12px;color:#f5f2ff;font-size:.95rem}
+.memory.active .reveal{display:block}
+.quote{font-size:1.12rem;color:#f5e9c8;text-align:center;font-style:italic;max-width:680px;margin:25px auto}
+.end{text-align:center;padding-bottom:30px}
+.end .card{max-width:760px;margin:auto}
+.final-message{font-size:clamp(1.3rem,4vw,2rem);color:#fff0c9;text-align:center;margin:28px 0 10px}
+.stars-burst{height:110px;position:relative;overflow:hidden;margin:12px auto}
+.star{position:absolute;color:#fff4c7;animation:twinkle 2.2s infinite ease-in-out}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.25)}}
+.footer{text-align:center;color:#9ea7ca;font-size:.85rem;padding:25px 0}
+.music-note{position:fixed;right:14px;bottom:14px;z-index:5;background:#182448dd;border:1px solid #c9c8f555;color:#f8edca;border-radius:999px;padding:9px 14px;font: .78rem Arial,sans-serif;backdrop-filter:blur(8px)}
+#musicFrame{position:fixed;width:1px;height:1px;opacity:.01;pointer-events:none;left:-10px;bottom:-10px}
+.lightbox{position:fixed;z-index:30;inset:0;background:#020615ee;display:none;place-items:center;padding:20px}
+.lightbox.show{display:grid}
+.lightbox img{max-width:min(95vw,1100px);max-height:85vh;object-fit:contain;border-radius:12px}
+.close{position:absolute;top:18px;right:20px;background:#fff;color:#111;border:0;border-radius:50%;width:42px;height:42px;font-size:1.4rem;cursor:pointer}
+@media(max-width:650px){main{padding-inline:16px}.gallery,.memory-grid{grid-template-columns:1fr}.photo img{aspect-ratio:16/11}section{padding:55px 0}.hero{min-height:64vh}}
+</style>
+</head>
+<body>
+<div class="opening" id="opening">
+  <div class="opening-inner">
+    <div class="moon">☾</div>
+    <div class="kicker">Un pequeño regalo para alguien especial</div>
+    <h1>Un pedacito de cielo<br>para Saway</h1>
+    <p class="subtitle">Hay amistades que empiezan de la manera más inesperada y terminan convirtiéndose en algo muy bonito.</p>
+    <button class="primary" id="openGift">Abrir regalo ✨</button>
+  </div>
+</div>
+
+<iframe id="musicFrame" title="Harvey de Her's" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<div class="music-note" id="musicNote">♫ Harvey · Her's</div>
+
+<main>
+<section class="hero" id="inicio">
+  <div>
+    <div class="moon">☾</div>
+    <div class="kicker">Para Saway, de Bichillo</div>
+    <h1>Un pedacito de cielo<br>para Saway</h1>
+    <p>Un pequeño rincón con algunas de nuestras conversaciones, recuerdos y todas esas tonterías que hacen que nuestra amistad sea nuestra.</p>
+    <p style="color:var(--gold)">Desliza con calma. Esto es para ti. ♡</p>
+  </div>
+</section>
+
+<section id="como-empezo">
+  <div class="section-label">01 · El comienzo</div>
+  <h2>¿Quién diría que terminaríamos siendo amigos?</h2>
+  <article class="card letter">
+    <p>Saway, ¿te acuerdas de cómo nos conocimos?</p>
+    <p>Todo empezó aquel 1 de febrero, jugando Expedición Antártida. Te encontré casi al final, con poquísima vida, y fui a ayudarte para que pudieras llegar.</p>
+    <p>Después nos pusimos a bailar sin decir ni una sola palabra. Regresamos al inicio y seguimos bailando como si nos conociéramos de toda la vida.</p>
+    <p>Y mira nada más, después empezamos a hablar y quedamos en jugar al día siguiente.</p>
+    <p>Es que, si lo piensas, fue una manera bastante random de conocernos. Una partida, unos bailes y de repente ya tenía una nueva amiga de Costa Rica.</p>
+    <p>La verdad, Saway, qué bueno que coincidimos aquel día. ❤️</p>
+    <p class="signature">— Bichillo</p>
+  </article>
+</section>
+
+<section id="fotos">
+  <div class="section-label">02 · Algunos recuerdos</div>
+  <h2>Unos ratitos que guardé</h2>
+  <p class="intro">No hace falta que sean grandes momentos para que valga la pena recordarlos. Estas capturas son algunos de esos ratitos juntos.</p>
+  <div class="gallery" id="gallery">
+    <figure class="photo"><img src="imagenes/recuerdo-01.png" alt="Los avatares sentados juntos en la nieve"><figcaption>Un descanso en medio de la nieve.</figcaption></figure>
+    <figure class="photo"><img src="imagenes/recuerdo-02.png" alt="Los avatares juntos bajo una lámpara en un paisaje nocturno"><figcaption>Una noche más en Roblox.</figcaption></figure>
+    <figure class="photo"><img src="imagenes/recuerdo-03.png" alt="Los dos avatares mirando el mar"><figcaption>Mirando el mar un rato.</figcaption></figure>
+    <figure class="photo"><img src="imagenes/recuerdo-04.png" alt="Los dos avatares bajo un árbol de flores rosas"><figcaption>Entre luces y flores.</figcaption></figure>
+    <figure class="photo"><img src="imagenes/recuerdo-05.png" alt="Los avatares sentados en un banco bajo una lámpara"><figcaption>Otro ratito compartido.</figcaption></figure>
+    <figure class="photo"><img src="imagenes/recuerdo-06.png" alt="Un paisaje de Roblox con flores rosas y uno de los avatares"><figcaption>Un lugar bonito para guardar.</figcaption></figure>
+  </div>
+</section>
+
+<section id="nuestro-mundo">
+  <div class="section-label">03 · Cosas nuestras</div>
+  <h2>El pequeño mundo de Saway y Bichillo</h2>
+  <p class="intro">Hay cosas que quizá no tengan sentido para nadie más, pero que entre nosotros ya tienen historia. Toca cada tarjeta.</p>
+  <div class="memory-grid">
+    <button class="memory"><strong>La arepa</strong><span>Una broma que ya es parte del repertorio.</span><span class="reveal">Saway, no creas que voy a dejar de decirte arepa tan fácilmente. ♡</span></button>
+    <button class="memory"><strong>El peruano</strong><span>Ese personaje que siempre vuelve a la conversación.</span><span class="reveal">No importa cuánto tiempo pase: el peruano sigue teniendo su lugar en nuestras bromas.</span></button>
+    <button class="memory"><strong>La idiotita</strong><span>Un apodo que salió de una de tus propias historias.</span><span class="reveal">Tú misma dijiste esa palabra y ahora de vez en cuando te la recuerdo. Qué culpa tengo yo.</span></button>
+    <button class="memory"><strong>El chancho</strong><span>El sueño que merece su propio recuerdo.</span><span class="reveal">Todavía me da risa pensar en ese sueño en el que nos robábamos un chancho y terminábamos peleándonos con una señora. Una historia completamente normal.</span></button>
+  </div>
+</section>
+
+<section id="lo-que-aprecio">
+  <div class="section-label">04 · Algo que quiero decirte</div>
+  <h2>Contigo siempre hay algo de qué hablar</h2>
+  <article class="card letter">
+    <p>Saway, hay algo que me gusta mucho de nuestra amistad y es que siempre puedo hablar contigo.</p>
+    <p>Da igual si estamos hablando de cualquier tontería, si me cuentas alguno de tus sueños rarísimos o si simplemente me cuentas cómo estuvo tu día. Siempre terminamos riéndonos de algo.</p>
+    <p>Me gusta que pueda hablar contigo con tanta confianza y que nuestras conversaciones nunca se sientan como una obligación.</p>
+    <p>Gracias por ser esa persona con la que puedo pasar un buen rato, reírme y hablar de cualquier cosa.</p>
+    <p>Y espero que sigamos teniendo muchas más conversaciones, sueños extraños y anécdotas que algún día podamos recordar y volver a reírnos.</p>
+    <p class="signature">— Bichillo</p>
+  </article>
+</section>
+
+<section id="recuerdos">
+  <div class="section-label">05 · Muchos momentos</div>
+  <h2>No podría elegir un solo recuerdo</h2>
+  <article class="card letter">
+    <p>Saway, si me preguntaran cuál es mi momento favorito contigo, sinceramente no sabría qué responder.</p>
+    <p>Hemos hablado de tantas cosas y compartido tantos momentos que sería difícil quedarme solamente con uno.</p>
+    <p>Algunos seguramente los recordaremos durante mucho tiempo y otros quizá los olvidemos, pero eso no cambia lo mucho que he disfrutado cada conversación y cada rato que hemos pasado juntos.</p>
+    <p>Me alegra haber coincidido contigo aquel día en Roblox. Quién diría que un juego terminaría convirtiéndose en una amistad que significa tanto para mí.</p>
+    <p>Gracias por todos esos ratitos, Saway. Espero que todavía nos queden muchísimos más.</p>
+    <p class="signature">— Bichillo</p>
+  </article>
+  <p class="quote">«A veces, las mejores amistades empiezan con algo tan sencillo como coincidir en un juego».</p>
+</section>
+
+<section class="end" id="final">
+  <div class="section-label">06 · Una última carta</div>
+  <h2>Para Saway, de Bichillo ❤️</h2>
+  <article class="card letter">
+    <p>Saway, si llegaste hasta aquí, quiero que sepas algo: eres una persona muy importante para mí.</p>
+    <p>Quizá no te lo diga todo el tiempo, pero de verdad aprecio mucho tenerte en mi vida. Me encanta poder hablar contigo, reírme de tus ocurrencias, escuchar las cosas que te pasan y conocer hasta esos sueños tan extraños que tienes.</p>
+    <p>Me alegra muchísimo que aquel 1 de febrero nuestros caminos se cruzaran. Nunca imaginé que conocería a alguien con quien podría compartir tantas conversaciones y momentos.</p>
+    <p>Quiero que sepas que tienes una amistad que te aprecia muchísimo y que se alegra de haberte conocido. Gracias por ser Saway, por las risas, por la confianza y por cada pequeño momento que hemos compartido.</p>
+    <p>No sé qué nos espere más adelante, pero sí sé que me gustaría seguir compartiendo muchos momentos contigo.</p>
+    <p>Te quiero mucho, Saway. Nunca olvides lo especial que eres para mí.</p>
+    <p class="signature">Con cariño,<br><strong>Bichillo.</strong></p>
+  </article>
+  <div class="stars-burst" id="starsBurst" aria-hidden="true"></div>
+  <p class="final-message">Nunca olvides lo mucho que te quiero, Saway. ❤️</p>
+  <p style="color:var(--muted);font-style:italic">Gracias por ser parte de mis días.</p>
+</section>
+
+<div class="footer">Hecho con cariño, para Saway · De Bichillo ☾</div>
+</main>
+
+<div class="lightbox" id="lightbox"><button class="close" id="closeLightbox" aria-label="Cerrar">×</button><img id="lightboxImg" alt="Fotografía ampliada"></div>
+
+<script>
+const opening = document.getElementById('opening');
+document.getElementById('openGift').addEventListener('click', () => {
+  opening.classList.add('hidden');
+  const frame = document.getElementById('musicFrame');
+  frame.src = 'https://www.youtube-nocookie.com/embed/gaA7RAy5rYg?autoplay=1&loop=1&playlist=gaA7RAy5rYg&controls=0&playsinline=1';
+  document.getElementById('musicNote').textContent = '♫ Harvey · Her’s';
+});
+document.querySelectorAll('.memory').forEach(card => card.addEventListener('click', () => card.classList.toggle('active')));
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+document.querySelectorAll('.photo img').forEach(img => img.addEventListener('click', () => {
+  lightboxImg.src = img.src; lightboxImg.alt = img.alt; lightbox.classList.add('show');
+}));
+function closeBox(){lightbox.classList.remove('show');lightboxImg.src='';}
+document.getElementById('closeLightbox').addEventListener('click', closeBox);
+lightbox.addEventListener('click', e => {if(e.target===lightbox) closeBox();});
+document.addEventListener('keydown', e => {if(e.key==='Escape') closeBox();});
+const burst = document.getElementById('starsBurst');
+for(let i=0;i<34;i++){
+  const s=document.createElement('span');s.className='star';s.textContent=i%4===0?'✦':'✧';
+  s.style.left=(3+Math.random()*94)+'%';s.style.top=(8+Math.random()*75)+'%';
+  s.style.fontSize=(10+Math.random()*18)+'px';s.style.animationDelay=(Math.random()*2)+'s';burst.appendChild(s);
+}
+</script>
+</body>
+</html>
